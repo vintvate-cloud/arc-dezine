@@ -60,7 +60,7 @@ export default function Stats({ className = "" }: { className?: string }) {
       </div>
 
 
-      <div className="section-container py-20 md:py-28">
+      <div className="section-container py-14 md:py-28">
         {/* Section label */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -72,7 +72,7 @@ export default function Stats({ className = "" }: { className?: string }) {
           By the numbers
         </motion.p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
           {stats.map((stat, i) => (
             <motion.div
               key={i}
@@ -81,9 +81,9 @@ export default function Stats({ className = "" }: { className?: string }) {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: i * 0.1, duration: 0.9, ease: [0.25, 1, 0.5, 1] }}
               whileHover={{ y: -6, transition: { duration: 0.3 } }}
-              className="backdrop-blur-xl bg-black/[0.02] border border-primary/5 rounded-xl p-12 md:p-14 flex flex-col gap-8 justify-between min-h-[280px] shadow-card cursor-default hover:bg-black/[0.05] transition-colors duration-300"
+              className="backdrop-blur-xl bg-black/[0.02] border border-primary/5 rounded-xl p-7 md:p-14 flex flex-col gap-6 justify-between min-h-[160px] md:min-h-[280px] shadow-card cursor-default hover:bg-black/[0.05] transition-colors duration-300"
             >
-              <span className="text-6xl md:text-[5rem] leading-none font-light text-primary tabular-nums font-display tracking-tighter">
+              <span className="text-4xl md:text-[5rem] leading-none font-light text-primary tabular-nums font-display tracking-tighter">
                 {stat.val}
               </span>
               <span className="text-secondary/70 text-xs uppercase tracking-[0.25em] leading-relaxed mt-auto">

@@ -12,11 +12,11 @@ export default function About() {
   const textY = useTransform(scrollYProgress, [0, 1], ["5%", "-5%"]);
 
   return (
-    <section ref={containerRef} className="relative z-10 bg-background text-primary py-32 md:py-48 overflow-hidden">
+    <section ref={containerRef} className="relative z-10 bg-background text-primary py-20 md:py-48 overflow-hidden">
       <div className="section-container">
         <div className="flex flex-col md:flex-row items-center gap-16 md:gap-24">
           {/* Left: Image with Parallax */}
-          <div className="w-full md:w-1/2 aspect-[4/5] overflow-hidden rounded-sm relative">
+          <div className="w-full md:w-1/2 aspect-[3/2] md:aspect-[4/5] overflow-hidden rounded-sm relative">
             <img
               src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200"
               alt="Architecture philosophy"
@@ -38,7 +38,7 @@ export default function About() {
 
             <motion.h2
               style={{ y: textY }}
-              className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tighter leading-[1.1] mb-12 font-display"
+              className="text-3xl md:text-5xl lg:text-6xl font-light tracking-tighter leading-[1.1] mb-8 md:mb-12 font-display"
             >
               We believe design is not decoration but the quiet structure that shapes experience.
             </motion.h2>

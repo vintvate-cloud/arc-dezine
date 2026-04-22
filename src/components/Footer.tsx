@@ -10,27 +10,27 @@ const socialIcons = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#080808] w-full h-screen flex items-center relative">
-      <div className="section-container w-full py-12 overflow-hidden" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+    <footer className="bg-[#080808] w-full relative">
+      <div className="section-container w-full py-16 md:py-24 overflow-hidden" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
         {/* Top row: social icons + quote */}
-        <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-20">
+        <div className="flex flex-col md:flex-row justify-between items-start gap-8 md:gap-12 mb-12 md:mb-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="flex gap-4"
+            className="flex gap-3 md:gap-4"
           >
-            {socialIcons.map(({ icon: Icon, label }, i) => (
+            {socialIcons.map(({ icon: Icon, label }) => (
               <motion.a
                 key={label}
                 href="#"
                 whileHover={{ scale: 1.1, borderColor: "rgba(255,255,255,0.4)" }}
                 transition={{ duration: 0.2 }}
-                className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:border-white/30 transition-all"
+                className="w-11 h-11 md:w-14 md:h-14 rounded-full border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:border-white/30 transition-all"
                 aria-label={label}
               >
-                <Icon size={20} strokeWidth={1.5} />
+                <Icon size={18} strokeWidth={1.5} />
               </motion.a>
             ))}
           </motion.div>
@@ -40,7 +40,7 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.8 }}
-            className="text-lg md:text-xl text-white/60 max-w-sm md:text-right font-light leading-relaxed"
+            className="text-sm md:text-xl text-white/50 max-w-xs md:max-w-sm md:text-right font-light leading-relaxed"
           >
             We believe design is not decoration but the quiet structure that shapes experience.
           </motion.p>
@@ -52,15 +52,15 @@ export default function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
-          className="metallic-text text-[14vw] md:text-[16vw] font-bold leading-none tracking-tighter select-none text-center w-full whitespace-nowrap"
-          style={{ fontFamily: "'Inter', sans-serif" }}
+          className="metallic-text text-[18vw] md:text-[16vw] font-bold leading-none tracking-tighter select-none text-center w-full"
+          style={{ fontFamily: "'DM Sans', sans-serif" }}
         >
           ARC Dezine
         </motion.h2>
 
         {/* Bottom bar */}
-        <div className="flex flex-col md:flex-row justify-between items-center mt-16 text-white/40 text-xs tracking-widest gap-4">
-          <div className="flex gap-8 uppercase">
+        <div className="flex flex-col md:flex-row justify-between items-center mt-10 md:mt-16 text-white/30 text-[10px] md:text-xs tracking-widest gap-3 md:gap-4">
+          <div className="flex gap-6 md:gap-8 uppercase">
             <span>Cookies Policy</span>
             <span>Privacy Rights</span>
           </div>

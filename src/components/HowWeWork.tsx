@@ -58,9 +58,9 @@ export default function HowWeWork() {
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Section label + title */}
-        <div className="absolute top-10 left-6 md:left-14 z-10 flex flex-col gap-1">
+        <div className="absolute top-6 left-5 md:top-10 md:left-14 z-10 flex flex-col gap-1">
           <p className="text-secondary/40 uppercase tracking-[0.3em] text-xs">Process</p>
-          <h2 className="text-2xl md:text-4xl font-light tracking-tighter font-display text-primary">
+          <h2 className="text-xl md:text-4xl font-light tracking-tighter font-display text-primary">
             How we work
           </h2>
         </div>
@@ -84,9 +84,9 @@ export default function HowWeWork() {
               style={{ width: "100vw" }}
             >
               {/* LEFT/TOP — text content */}
-              <div className="flex flex-col justify-end md:justify-end w-full md:w-1/2 h-[60%] md:h-full px-6 md:px-14 pb-12 md:pb-16 pt-24 md:pt-32">
+              <div className="flex flex-col justify-center md:justify-end w-full md:w-1/2 h-[55%] md:h-full px-5 md:px-14 pb-8 md:pb-16 pt-24 md:pt-32">
                 {/* Ghost number */}
-                <span className="text-[6rem] md:text-[12rem] font-display font-light leading-none tracking-tighter text-primary/[0.04] select-none mb-2">
+                <span className="text-[4rem] md:text-[12rem] font-display font-light leading-none tracking-tighter text-primary/[0.04] select-none mb-1">
                   {step.num}
                 </span>
 
@@ -100,16 +100,16 @@ export default function HowWeWork() {
                   )}
                 </div>
 
-                <h3 className="text-3xl md:text-6xl lg:text-7xl font-display font-light tracking-tighter text-primary mb-4 md:mb-6 leading-[0.95]">
+                <h3 className="text-2xl md:text-6xl lg:text-7xl font-display font-light tracking-tighter text-primary mb-3 md:mb-6 leading-[0.95]">
                   {step.title}
                 </h3>
-                <p className="text-secondary/70 text-sm md:text-base font-light leading-relaxed max-w-sm">
+                <p className="text-secondary/70 text-xs md:text-base font-light leading-relaxed max-w-sm">
                   {step.desc}
                 </p>
               </div>
 
               {/* RIGHT/BOTTOM — image */}
-              <div className="w-full md:w-1/2 h-[40%] md:h-full relative overflow-hidden">
+              <div className="w-full md:w-1/2 h-[45%] md:h-full relative overflow-hidden">
                 <img
                   src={step.img}
                   alt={step.title}

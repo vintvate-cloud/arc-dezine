@@ -85,13 +85,13 @@ export default function Hero({ isReady = false, videoRef: externalVideoRef }: He
       {/* Hero copy */}
       <motion.div
         style={{ opacity: contentOpacity, y: contentY }}
-        className="relative z-10 h-full px-4 w-full flex flex-col items-center justify-center text-center pb-12"
+        className="relative z-10 h-full px-5 w-full flex flex-col items-center justify-center text-center pb-16 md:pb-12"
       >
         <div className="overflow-hidden mb-8 px-4 py-2">
           <AnimatePresence mode="wait">
             <motion.h1
               key={currentIndex}
-              className="text-4xl md:text-5xl lg:text-7xl leading-[1.1] tracking-tighter font-display text-primary font-medium flex flex-wrap justify-center italic max-w-4xl"
+              className="text-[1.9rem] sm:text-4xl md:text-5xl lg:text-7xl leading-[1.1] tracking-tighter font-display text-primary font-medium flex flex-wrap justify-center italic max-w-4xl"
             >
               {heroTexts[currentIndex].split(" ").map((word, i) => (
                 <span key={i} className="flex overflow-hidden mr-3">
@@ -121,7 +121,7 @@ export default function Hero({ isReady = false, videoRef: externalVideoRef }: He
           initial={{ opacity: 0, y: 20 }}
           animate={isReady ? { opacity: 0.6, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ delay: 1.2, duration: 1.5, ease: "easeOut" }}
-          className="text-primary/60 max-w-2xl mx-auto mb-14 text-xs md:text-sm font-light tracking-[0.4em] uppercase"
+          className="text-primary/60 max-w-2xl mx-auto mb-10 text-[10px] md:text-sm font-light tracking-[0.3em] md:tracking-[0.4em] uppercase"
         >
           ARC Dezine — Architecture d'exception
         </motion.div>

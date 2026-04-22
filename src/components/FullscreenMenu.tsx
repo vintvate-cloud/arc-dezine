@@ -42,25 +42,25 @@ export default function FullscreenMenu({ isOpen, onClose }: FullscreenMenuProps)
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.3 } }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[60] bg-background flex flex-col lg:flex-row"
+          className="fixed inset-0 z-[60] bg-background flex flex-col lg:flex-row overflow-hidden"
         >
           {/* Left Side: Navigation Links */}
-          <div className="w-full lg:w-[50%] h-full flex flex-col p-8 md:p-12 lg:p-16 z-10 overflow-y-auto no-scrollbar">
+          <div className="w-full lg:w-[50%] h-full flex flex-col px-6 py-8 md:p-12 lg:p-16 z-10 overflow-y-auto no-scrollbar">
             {/* Header */}
-            <div className="flex-shrink-0 flex justify-between items-start mb-8 lg:mb-0">
-              <span className="text-secondary/80 uppercase tracking-[0.2em] text-xs font-semibold">Navigation</span>
+            <div className="flex-shrink-0 flex justify-between items-center mb-6 lg:mb-0">
+              <span className="text-secondary/80 uppercase tracking-[0.2em] text-[10px] font-semibold">Navigation</span>
               <motion.button
                 onClick={onClose}
                 whileHover={{ rotate: 90 }}
                 transition={{ duration: 0.3 }}
-                className="text-primary text-2xl hover:opacity-70 transition-opacity lg:hidden"
+                className="w-9 h-9 flex items-center justify-center rounded-full border border-primary/15 text-primary text-lg hover:opacity-70 transition-opacity lg:hidden"
               >
                 ✕
               </motion.button>
             </div>
 
             {/* Links */}
-            <div className="flex-grow flex flex-col justify-center gap-0 my-8 lg:my-0">
+            <div className="flex-grow flex flex-col justify-center gap-0 my-4 lg:my-0">
               {menuItems.map((item, i) => (
                 <motion.a
                   key={item.name}
@@ -69,8 +69,8 @@ export default function FullscreenMenu({ isOpen, onClose }: FullscreenMenuProps)
                   transition={{ delay: i * 0.08, duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
                   href="#"
                   onMouseEnter={() => { setActiveItem(i); playHoverSound(); }}
-                  className={`text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-light transition-all duration-300 tracking-tighter font-display uppercase leading-[0.95] py-1.5 md:py-2
-                    ${activeItem === i ? "text-primary pl-4 md:pl-6" : "text-primary/10 hover:text-primary/40"}
+                  className={`text-[2.2rem] sm:text-5xl lg:text-6xl xl:text-7xl font-light transition-all duration-300 tracking-tighter font-display uppercase leading-[0.95] py-1 md:py-2
+                    ${activeItem === i ? "text-primary pl-3 md:pl-6" : "text-primary/15 hover:text-primary/40"}
                   `}
                 >
                   {item.name}
@@ -79,7 +79,7 @@ export default function FullscreenMenu({ isOpen, onClose }: FullscreenMenuProps)
             </div>
 
             {/* Footer */}
-            <div className="flex-shrink-0 flex flex-col sm:flex-row justify-between text-secondary/70 gap-8 text-[10px] md:text-sm uppercase tracking-widest pt-8 pb-4 lg:pb-0">
+            <div className="flex-shrink-0 flex flex-col sm:flex-row justify-between text-secondary/70 gap-4 text-[9px] md:text-sm uppercase tracking-widest pt-6 pb-2 lg:pb-0 border-t border-primary/5">
               <div className="flex flex-col gap-2">
                 <span className="hover:text-primary transition-colors cursor-pointer">build@arcdezine.studio</span>
                 <span className="hover:text-primary transition-colors cursor-pointer">+1 (872) 441-2086</span>

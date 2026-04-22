@@ -163,8 +163,8 @@ const Preloader = ({ onComplete, assetProgress = 0, assetsReady = false }: Prelo
         <div className="flex flex-col items-center text-center">
           <div
             ref={brandRef}
-            className="text-4xl md:text-6xl lg:text-7xl font-light tracking-[0.2em] uppercase mb-4"
-            style={{ fontFamily: "'Sora', sans-serif" }}
+            className="text-3xl md:text-6xl lg:text-7xl font-light tracking-[0.2em] uppercase mb-4"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
             {splitText("ARC Dezine")}
           </div>
@@ -172,7 +172,7 @@ const Preloader = ({ onComplete, assetProgress = 0, assetsReady = false }: Prelo
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 0.5, y: 0 }}
             transition={{ delay: 1.5, duration: 1.5, ease: "easeOut" }}
-            className="text-xs md:text-sm tracking-[0.5em] uppercase font-light"
+            className="text-[10px] md:text-sm tracking-[0.4em] md:tracking-[0.5em] uppercase font-light"
           >
             ARCHITECTURE D'EXCEPTION
           </motion.div>

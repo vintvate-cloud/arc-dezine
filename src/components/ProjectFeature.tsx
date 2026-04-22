@@ -60,10 +60,10 @@ const Card = ({ project, index, progress, range, targetScale }: any) => {
         </motion.div>
 
         {/* Card Content Footer */}
-        <div className="absolute bottom-0 left-0 w-full p-8 md:p-16 pb-12 md:pb-16 flex flex-col md:flex-row md:items-end justify-between gap-8 pointer-events-none">
+        <div className="absolute bottom-0 left-0 w-full p-6 md:p-16 pb-10 md:pb-16 flex flex-col md:flex-row md:items-end justify-between gap-5 md:gap-8 pointer-events-none">
           <div className="max-w-3xl text-white">
-            <h2 className="text-5xl md:text-7xl lg:text-[7rem] font-display font-medium tracking-tighter mb-4 leading-[0.9]">{project.title}</h2>
-            <p className="text-white/95 text-base md:text-xl font-light leading-relaxed tracking-wide max-w-xl">{project.desc}</p>
+            <h2 className="text-4xl md:text-7xl lg:text-[7rem] font-display font-medium tracking-tighter mb-3 md:mb-4 leading-[0.9]">{project.title}</h2>
+            <p className="text-white/80 text-sm md:text-xl font-light leading-relaxed tracking-wide max-w-xl">{project.desc}</p>
           </div>
           <div className="self-start md:self-end shrink-0 pointer-events-auto">
             <MagneticWrapper strength={0.2}>

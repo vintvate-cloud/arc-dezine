@@ -36,13 +36,13 @@ function TestimonialCard({ t, index }: { t: typeof testimonials[0]; index: numbe
     <motion.div
       ref={ref}
       style={{ y, opacity, scale }}
-      className="relative flex flex-col gap-8 p-10 md:p-14 rounded-2xl border border-primary/5 bg-black/[0.015] backdrop-blur-sm hover:bg-black/[0.03] hover:border-primary/10 transition-all duration-500 group cursor-default shadow-card"
+      className="relative flex flex-col gap-6 p-7 md:p-14 rounded-2xl border border-primary/5 bg-black/[0.015] backdrop-blur-sm hover:bg-black/[0.03] hover:border-primary/10 transition-all duration-500 group cursor-default shadow-card"
     >
       {/* Large floating quote mark */}
       <span className="absolute top-6 left-8 text-[6rem] leading-none font-serif text-primary/[0.04] select-none group-hover:text-primary/[0.08] transition-colors duration-500">"</span>
 
       {/* Quote text */}
-      <p className="relative text-lg md:text-xl font-light leading-relaxed text-primary/80 italic z-10 pt-8">
+      <p className="relative text-base md:text-xl font-light leading-relaxed text-primary/80 italic z-10 pt-6">
         "{t.quote}"
       </p>
 
@@ -77,27 +77,27 @@ export default function Testimonials() {
   const headerOpacity = useTransform(headerProgress, [0, 0.6], [0, 1]);
 
   return (
-    <section className="relative z-10 bg-background w-full py-32 md:py-40">
+    <section className="relative z-10 bg-background w-full py-20 md:py-40">
       <div className="section-container">
         {/* Header */}
         <motion.div
           ref={headerRef}
           style={{ y: headerY, opacity: headerOpacity }}
-          className="mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6"
+          className="mb-12 md:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6"
         >
           <div>
             <p className="text-secondary/50 uppercase tracking-[0.3em] text-xs mb-4">Testimonials</p>
-            <h2 className="text-4xl md:text-6xl font-light tracking-tighter font-display text-primary">
+            <h2 className="text-3xl md:text-6xl font-light tracking-tighter font-display text-primary">
               Voices from<br />our spaces
             </h2>
           </div>
-          <p className="text-secondary/60 text-sm md:text-base font-light max-w-xs leading-relaxed text-right">
+          <p className="hidden md:block text-secondary/60 text-sm md:text-base font-light max-w-xs leading-relaxed text-right">
             Every project leaves an impression — here's what our clients remember most.
           </p>
         </motion.div>
 
         {/* Card grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
           {testimonials.map((t, i) => (
             <TestimonialCard key={i} t={t} index={i} />
           ))}

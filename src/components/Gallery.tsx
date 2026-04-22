@@ -40,7 +40,7 @@ export default function Gallery() {
   const textOpacity = useTransform(scrollYProgress, [0.1, 0.4], [0, 1]);
 
   return (
-    <section ref={sectionRef} className="relative z-10 bg-background w-full py-32 overflow-hidden">
+    <section ref={sectionRef} className="relative z-10 bg-background w-full py-20 md:py-32 overflow-hidden">
       <div className="section-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Images — left column */}
@@ -51,13 +51,13 @@ export default function Gallery() {
             <RevealImage
               src="/gallery-1.jpg"
               alt="Architecture facade"
-              className="h-[280px] md:h-[420px] rounded-2xl cursor-pointer hover:brightness-110 transition-all duration-500"
+              className="h-[200px] md:h-[420px] rounded-xl md:rounded-2xl cursor-pointer hover:brightness-110 transition-all duration-500"
             />
-            <div className="relative -mt-8 md:-mt-14 group cursor-pointer">
+            <div className="relative -mt-6 md:-mt-14 group cursor-pointer">
               <RevealImage
                 src="/gallery-2.jpg"
                 alt="Office interior"
-                className="h-[340px] md:h-[520px] rounded-2xl"
+                className="h-[240px] md:h-[520px] rounded-xl md:rounded-2xl"
               />
               {/* Overlay — slides up on hover */}
               <div className="absolute inset-0 rounded-2xl bg-background/85 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
@@ -75,7 +75,7 @@ export default function Gallery() {
             className="lg:col-span-5 space-y-8"
           >
             <p className="text-secondary/50 uppercase tracking-[0.3em] text-xs">Visual Archive // 08</p>
-            <h3 className="text-3xl md:text-5xl text-primary tracking-tighter font-light font-display leading-tight">
+            <h3 className="text-2xl md:text-5xl text-primary tracking-tighter font-light font-display leading-tight">
               Take a closer look at the projects that define our practice.
             </h3>
             <p className="text-body leading-relaxed">

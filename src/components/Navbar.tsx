@@ -12,7 +12,7 @@ const PillButton = ({ icon: Icon, text, onClick, className = "" }: any) => (
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       onClick={onClick}
-      className={`relative flex items-center gap-4 bg-background/80 backdrop-blur-md border border-primary/10 rounded-full py-1.5 pl-1.5 pr-6 transition-all font-medium text-sm shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] overflow-hidden group ${className}`}
+      className={`relative flex items-center gap-3 bg-background/80 backdrop-blur-md border border-primary/10 rounded-full py-1.5 pl-1.5 pr-5 transition-all font-medium text-sm shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] overflow-hidden group ${className}`}
     >
       <div className="absolute left-1.5 top-1.5 w-8 h-8 md:w-10 md:h-10 bg-primary rounded-full z-0 group-hover:scale-[18] transition-transform duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center" />
       <div className="relative z-10 flex items-center justify-center w-8 h-8 md:w-10 md:h-10 text-background rounded-full">
@@ -31,7 +31,7 @@ export default function Navbar({ isReady = false }: { isReady?: boolean }) {
       <nav className="fixed inset-0 z-50 pointer-events-none">
         {/* Logo — draws in by scaling up from 0.5 */}
         <motion.div
-          className="absolute top-6 left-6 md:top-8 md:left-8 pointer-events-auto text-primary"
+          className="absolute top-5 left-5 md:top-8 md:left-8 pointer-events-auto text-primary"
           initial={{ opacity: 0, scale: 0.5, rotate: -12 }}
           animate={isReady ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0.5, rotate: -12 }}
           transition={{ duration: 1, ease, delay: 1.0 }}
@@ -69,7 +69,7 @@ export default function Navbar({ isReady = false }: { isReady?: boolean }) {
 
         {/* Reserve Button — slides in from top-right */}
         <motion.div
-          className="absolute top-6 right-6 md:top-8 md:right-8 pointer-events-auto"
+          className="absolute top-5 right-5 md:top-8 md:right-8 pointer-events-auto"
           initial={{ opacity: 0, y: -28, scale: 0.9 }}
           animate={isReady ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -28, scale: 0.9 }}
           transition={{ duration: 0.9, ease, delay: 1.4 }}

@@ -47,19 +47,41 @@ export default function ImmersionStory({ preloadedFrames }: ImmersionStoryProps)
     if (!canvas || !img) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Cover-fit the image
     const cw = canvas.width;
     const ch = canvas.height;
     const iw = img.naturalWidth || img.width;
     const ih = img.naturalHeight || img.height;
-    const scale = Math.max(cw / iw, ch / ih);
-    const sw = iw * scale;
-    const sh = ih * scale;
-    const ox = (cw - sw) / 2;
-    const oy = (ch - sh) / 2;
-    ctx.drawImage(img, ox, oy, sw, sh);
+    if (!iw || !ih || !cw || !ch) return;
+
+    ctx.fillStyle = "#0a0a0a";
+    ctx.fillRect(0, 0, cw, ch);
+
+    const isMobile = window.innerWidth < 768;
+
+    if (isMobile) {
+      // Rotate 90° clockwise so landscape frame fills portrait screen
+      // After rotation: image width maps to canvas height, image height maps to canvas width
+      const scale = Math.max(cw / ih, ch / iw);
+      const sw = ih * scale; // rotated width = original height
+      const sh = iw * scale; // rotated height = original width
+      const ox = (cw - sw) / 2;
+      const oy = (ch - sh) / 2;
+
+      ctx.save();
+      ctx.translate(cw / 2, ch / 2);
+      ctx.rotate(Math.PI / 2); // 90° clockwise
+      ctx.drawImage(img, -sh / 2, -sw / 2, sh, sw);
+      ctx.restore();
+    } else {
+      // Desktop: cover-fit full bleed
+      const scale = Math.max(cw / iw, ch / ih);
+      const sw = iw * scale;
+      const sh = ih * scale;
+      const ox = (cw - sw) / 2;
+      const oy = (ch - sh) / 2;
+      ctx.drawImage(img, ox, oy, sw, sh);
+    }
   };
 
   // Smooth frame interpolation via RAF
@@ -81,10 +103,14 @@ export default function ImmersionStory({ preloadedFrames }: ImmersionStoryProps)
   const resizeCanvas = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    canvas.width = canvas.offsetWidth * window.devicePixelRatio;
-    canvas.height = canvas.offsetHeight * window.devicePixelRatio;
-    const ctx = canvas.getContext("2d");
-    if (ctx) ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    const rect = canvas.getBoundingClientRect();
+    const w = rect.width || canvas.offsetWidth || window.innerWidth;
+    const h = rect.height || canvas.offsetHeight || window.innerHeight;
+    if (!w || !h) return;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    // Do NOT call ctx.scale here — drawFrame handles coordinate mapping manually
     drawFrame(frameIndexRef.current);
   };
 
@@ -99,9 +125,14 @@ export default function ImmersionStory({ preloadedFrames }: ImmersionStoryProps)
   useEffect(() => {
     if (!ready) return;
 
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
-    drawFrame(0);
+    // Defer so DOM is fully painted and canvas has real dimensions
+    const raf = requestAnimationFrame(() => {
+      resizeCanvas();
+      drawFrame(0);
+    });
+
+    const onResize = () => requestAnimationFrame(resizeCanvas);
+    window.addEventListener("resize", onResize);
 
     const ctx = gsap.context(() => {
       const obj = { frame: 0 };
@@ -152,16 +183,24 @@ export default function ImmersionStory({ preloadedFrames }: ImmersionStoryProps)
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
-          end: `+=${TOTAL_FRAMES * 40 + 4000}`,   // massive scroll duration
+          end: `+=${TOTAL_FRAMES * 20 + 1500}`,   // Optimized scroll duration
           pin: true,
           pinSpacing: true,
           scrub: 0.3,
           anticipatePin: 1,
           onUpdate: (self) => {
-            // Frames finish very early (~33% of scroll), leaving a huge dead scroll hold
-            const frameProgress = Math.min(self.progress * 3, 1); 
+            // Frames finish at ~71% scroll (1/1.4), leaving a perfect ~29% hold buffer
+            const frameProgress = Math.min(self.progress * 1.4, 1); 
             const idx = Math.round(frameProgress * (TOTAL_FRAMES - 1));
             animateToFrame(idx);
+
+            // Subtle scale-up during the hold phase (the last 29% of scroll)
+            if (self.progress > 0.71) {
+              const holdProgress = (self.progress - 0.71) / 0.29; // 0 to 1
+              gsap.set(canvasRef.current, { scale: 1 + holdProgress * 0.05 });
+            } else {
+              gsap.set(canvasRef.current, { scale: 1 });
+            }
           },
         },
         onUpdate: function () {
@@ -172,8 +211,9 @@ export default function ImmersionStory({ preloadedFrames }: ImmersionStoryProps)
     }, sectionRef);
 
     return () => {
+      cancelAnimationFrame(raf);
       ctx.revert();
-      window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener("resize", onResize);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, [ready]);
@@ -191,7 +231,7 @@ export default function ImmersionStory({ preloadedFrames }: ImmersionStoryProps)
   return (
     <section
       ref={sectionRef}
-      className="relative z-30 w-full h-screen overflow-hidden bg-[#0a0a0a] rounded-t-[4rem] -mt-40 md:-mt-64 shadow-2xl will-change-transform"
+      className="relative z-30 w-full h-[115vh] overflow-hidden bg-[#0a0a0a] rounded-t-[4rem] -mt-48 md:-mt-80 shadow-2xl will-change-transform"
       style={{ transformOrigin: "center bottom" }}
     >
       {/* Decorative curtain-top edge */}
@@ -222,7 +262,7 @@ export default function ImmersionStory({ preloadedFrames }: ImmersionStoryProps)
       </div>
 
       {/* Sequence label + text — bottom left */}
-      <div className="absolute bottom-0 left-0 w-full px-8 md:px-16 lg:px-24 pb-16 md:pb-20 z-[50] pointer-events-none">
+      <div className="absolute bottom-0 left-0 w-full px-6 md:px-16 lg:px-24 pb-10 md:pb-20 z-[50] pointer-events-none">
         <div className="max-w-2xl">
           <div className="flex items-center gap-4 mb-5">
             <span className="text-white/30 text-[10px] uppercase tracking-[0.5em]">Phase</span>
@@ -231,12 +271,12 @@ export default function ImmersionStory({ preloadedFrames }: ImmersionStoryProps)
           </div>
           <h2
             key={activeSeq}
-            className="text-4xl md:text-6xl lg:text-7xl font-display font-light tracking-tighter text-white leading-[0.92] mb-4"
+            className="text-2xl md:text-6xl lg:text-7xl font-display font-light tracking-tighter text-white leading-[0.92] mb-2 md:mb-4"
             style={{ transition: "opacity 0.5s ease" }}
           >
             {seq.title}
           </h2>
-          <p className="text-sm md:text-base text-white/50 font-light leading-relaxed max-w-md">
+          <p className="hidden md:block text-sm md:text-base text-white/50 font-light leading-relaxed max-w-md">
             {seq.desc}
           </p>
         </div>
