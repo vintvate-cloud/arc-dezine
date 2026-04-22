@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import GridDistortion from "./GridDistortion";
 
 const steps = [
   {
@@ -111,10 +110,10 @@ export default function HowWeWork() {
 
               {/* RIGHT/BOTTOM — image */}
               <div className="w-full md:w-1/2 h-[40%] md:h-full relative overflow-hidden">
-                <GridDistortion
-                  imageSrc={step.img}
-                  grid={16} mouse={0.13} strength={0.13} relaxation={0.92}
-                  className="w-full h-full"
+                <img
+                  src={step.img}
+                  alt={step.title}
+                  className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-60 pointer-events-none" />
               </div>

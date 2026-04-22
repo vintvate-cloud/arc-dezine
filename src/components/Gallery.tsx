@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import GridDistortion from "./GridDistortion";
 
 function RevealImage({ src, alt, className }: { src: string; alt: string; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -19,10 +18,10 @@ function RevealImage({ src, alt, className }: { src: string; alt: string; classN
 
   return (
     <motion.div ref={ref} style={{ clipPath }} className={`overflow-hidden ${className}`}>
-      <GridDistortion
-        imageSrc={src}
-        grid={16} mouse={0.13} strength={0.14} relaxation={0.93}
-        className="w-full h-full"
+      <img
+        src={src}
+        alt={alt}
+        className="w-full h-full object-cover"
       />
     </motion.div>
   );

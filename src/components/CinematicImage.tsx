@@ -1,14 +1,8 @@
-import GridDistortion from "./GridDistortion";
-
 interface CinematicImageProps {
   src: string;
   alt?: string;
   mood?: "wood" | "wine" | "coffee" | "tea" | "garden" | "none";
   className?: string;
-  grid?: number;
-  mouse?: number;
-  strength?: number;
-  relaxation?: number;
 }
 
 const moodOverlay: Record<string, string> = {
@@ -31,22 +25,16 @@ const moodVignette: Record<string, string> = {
 
 export default function CinematicImage({
   src,
+  alt = "",
   mood = "none",
   className = "",
-  grid = 16,
-  mouse = 0.12,
-  strength = 0.13,
-  relaxation = 0.93,
 }: CinematicImageProps) {
   return (
     <div className={`relative overflow-hidden ${className}`}>
-      <GridDistortion
-        imageSrc={src}
-        grid={grid}
-        mouse={mouse}
-        strength={strength}
-        relaxation={relaxation}
-        className="w-full h-full"
+      <img
+        src={src}
+        alt={alt}
+        className="w-full h-full object-cover"
       />
       {/* Mood colour overlay */}
       {mood !== "none" && (

@@ -152,14 +152,14 @@ export default function ImmersionStory({ preloadedFrames }: ImmersionStoryProps)
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
-          end: `+=${TOTAL_FRAMES * 15 + 1200}`,   // Much longer scroll + larger dead scroll buffer
+          end: `+=${TOTAL_FRAMES * 40 + 4000}`,   // massive scroll duration
           pin: true,
           pinSpacing: true,
           scrub: 0.3,
           anticipatePin: 1,
           onUpdate: (self) => {
-            // Frames finish at ~71% scroll (1/1.4), leaving ~29% for safe hold
-            const frameProgress = Math.min(self.progress * 1.4, 1); 
+            // Frames finish very early (~33% of scroll), leaving a huge dead scroll hold
+            const frameProgress = Math.min(self.progress * 3, 1); 
             const idx = Math.round(frameProgress * (TOTAL_FRAMES - 1));
             animateToFrame(idx);
           },
@@ -191,7 +191,7 @@ export default function ImmersionStory({ preloadedFrames }: ImmersionStoryProps)
   return (
     <section
       ref={sectionRef}
-      className="relative z-30 w-full h-screen overflow-hidden bg-[#0a0a0a] rounded-t-[4rem] -mt-32 md:-mt-48 shadow-2xl will-change-transform"
+      className="relative z-30 w-full h-screen overflow-hidden bg-[#0a0a0a] rounded-t-[4rem] -mt-40 md:-mt-64 shadow-2xl will-change-transform"
       style={{ transformOrigin: "center bottom" }}
     >
       {/* Decorative curtain-top edge */}

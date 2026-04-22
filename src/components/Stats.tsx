@@ -52,7 +52,7 @@ export default function Stats({ className = "" }: { className?: string }) {
     // The rounded top + decorative rule creates the physical "curtain edge".
     <section 
       ref={sectionRef}
-      className={`relative z-20 bg-background rounded-t-[4rem] -mt-24 md:-mt-32 shadow-soft overflow-hidden ${className}`}
+      className={`relative z-20 bg-background rounded-t-[4rem] shadow-soft overflow-hidden ${className}`}
     >
       {/* Decorative curtain-top edge */}
       <div ref={handleRef} className="flex items-center justify-center pt-8 pb-2">

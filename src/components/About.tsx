@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import GridDistortion from "./GridDistortion";
 
 export default function About() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -18,10 +17,10 @@ export default function About() {
         <div className="flex flex-col md:flex-row items-center gap-16 md:gap-24">
           {/* Left: Image with Parallax */}
           <div className="w-full md:w-1/2 aspect-[4/5] overflow-hidden rounded-sm relative">
-            <GridDistortion
-              imageSrc="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200"
-              grid={18} mouse={0.12} strength={0.12} relaxation={0.93}
-              className="w-full h-full"
+            <img
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200"
+              alt="Architecture philosophy"
+              className="w-full h-full object-cover"
             />
           </div>
 

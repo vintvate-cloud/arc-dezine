@@ -1,7 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import MagneticWrapper from "./MagneticWrapper";
-import GridDistortion from "./GridDistortion";
 
 const projects = [
   {
@@ -52,10 +51,10 @@ const Card = ({ project, index, progress, range, targetScale }: any) => {
         className="w-full md:w-[96vw] h-[100vh] md:h-[94vh] rounded-none md:rounded-[2.5rem] overflow-hidden relative shadow-soft origin-top border-t border-primary/10"
       >
         <motion.div style={{ scale: imageScale }} className="w-full h-full relative">
-          <GridDistortion
-            imageSrc={project.img}
-            grid={20} mouse={0.15} strength={0.18} relaxation={0.93}
-            className="w-full h-full"
+          <img
+            src={project.img}
+            alt={project.title}
+            className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/30 pointer-events-none" />
         </motion.div>
